@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py
+!web-ui/**
+
+# PDFs (user data)
+*.pdf
+
+# n8n data
+.n8n/
+
+# System
+.DS_Store
+Thumbs.db
+node_modules/

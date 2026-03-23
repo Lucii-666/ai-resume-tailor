@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Tailor — Smart Resume Builder</title>
+    <meta name="description" content="AI-powered resume tailoring tool that automatically customizes your resume for any job description using n8n workflows and LLMs.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Animated background particles -->
+    <div class="bg-particles" id="particles"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="nav-icon">⚡</span>
+            <span class="nav-title">ResumeAI</span>
+        </div>
+        <div class="nav-links">
+            <a href="#features">Features</a>
+            <a href="#tailor">Tailor</a>
+            <a href="https://github.com/Lucii-666" target="_blank" class="nav-github">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">🚀 Powered by n8n + AI</div>
+            <h1 class="hero-title">
+                <span class="gradient-text">AI-Powered</span><br>
+                Resume Tailor
+            </h1>
+            <p class="hero-subtitle">
+                Automatically customize your resume for any job description.<br>
+                ATS-optimized, keyword-matched, and professionally formatted.
+            </p>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">ATS Match</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <span class="stat-number">&lt;30s</span>
+                    <span class="stat-label">Per Resume</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <span class="stat-number">LaTeX</span>
+                    <span class="stat-label">Output</span>
+                </div>
+            </div>
+            <a href="#tailor" class="hero-cta">Start Tailoring →</a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <h2 class="section-title">How It Works</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">📋</div>
+                <h3>Paste Job Description</h3>
+                <p>Simply paste the job posting text. Our AI extracts keywords, skills, and requirements automatically.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🧠</div>
+                <h3>AI Tailoring Engine</h3>
+                <p>Multi-model pipeline (Gemini + GPT) rewrites your summary, skills, experience, and projects to match the JD.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📄</div>
+                <h3>LaTeX Output</h3>
+                <p>Get a professionally formatted, ATS-optimized LaTeX resume ready to compile or convert to PDF.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Parallel Processing</h3>
+                <p>Skills, experience, and projects are tailored simultaneously — each section optimized independently for speed.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tailor Section -->
+    <section class="tailor-section" id="tailor">
+        <h2 class="section-title">Tailor Your Resume</h2>
+        <p class="section-desc">Paste a job description below and hit submit. The n8n workflow will process it and generate your tailored resume.</p>
+        
+        <div class="tailor-container">
+            <!-- Config Bar -->
+            <div class="config-bar">
+                <label for="webhook-url" class="config-label">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                    n8n Webhook URL
+                </label>
+                <input type="url" id="webhook-url" class="config-input" placeholder="https://your-n8n-instance.com/webhook/tailor-resume" autocomplete="url">
+            </div>
+
+            <div class="tailor-grid">
+                <!-- Input Panel -->
+                <div class="panel input-panel">
+                    <div class="panel-header">
+                        <h3><span class="panel-dot"></span>Job Description</h3>
+                        <span class="char-count" id="char-count">0 chars</span>
+                    </div>
+                    <textarea id="jd-input" class="jd-textarea" placeholder="Paste the full job description here...
+
+Example:
+We are looking for a Data Engineer with 3+ years of experience in building ETL pipelines using Python, SQL, and cloud platforms (AWS/Azure/GCP)..."></textarea>
+                    
+                    <button id="submit-btn" class="submit-btn" disabled>
+                        <span class="btn-text">Tailor My Resume</span>
+                        <span class="btn-loader" hidden>
+                            <span class="spinner"></span>
+                            Processing...
+                        </span>
+                    </button>
+                </div>
+
+                <!-- Output Panel -->
+                <div class="panel output-panel">
+                    <div class="panel-header">
+                        <h3><span class="panel-dot output-dot"></span>Tailored Resume</h3>
+                        <div class="output-actions" id="output-actions" hidden>
+                            <button class="action-btn" id="copy-btn" title="Copy to clipboard">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                Copy
+                            </button>
+                            <button class="action-btn" id="download-btn" title="Download .tex file">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                                Download .tex
+                            </button>
+                        </div>
+                    </div>
+                    <div class="output-area" id="output-area">
+                        <div class="output-placeholder" id="output-placeholder">
+                            <div class="placeholder-icon">✨</div>
+                            <p>Your tailored resume will appear here</p>
+                            <span>Paste a job description and hit submit</span>
+                        </div>
+                        <pre class="output-code" id="output-code" hidden></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>Built by <strong>Ashutosh Kumar Singh</strong></p>
+            <div class="footer-links">
+                <a href="https://www.linkedin.com/in/ashutosh-kumar-singh-255506287/" target="_blank">LinkedIn</a>
+                <span>·</span>
+                <a href="https://github.com/Lucii-666" target="_blank">GitHub</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
